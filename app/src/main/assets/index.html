@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script>window.onerror=function(m,u,l){try{window.parent.postMessage({type:'STUDIO_RUNTIME_ERR',msg:m+' (Line '+l+')'},'*');}catch(e){}};</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ما المطلوب تحديدًا بخصوص المستودع؟ يمكنني شرح محتوى </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-4 font-sans">
+    <div class="max-w-4xl mx-auto space-y-4">
+        <header class="bg-gradient-to-l from-cyan-600 via-emerald-600 to-indigo-600 rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h1 class="text-lg font-extrabold text-white">ما المطلوب تحديدًا بخصوص المستودع؟ يمكنني شرح محتوى </h1>
+                <p class="text-xs text-cyan-100">تطبيق ذكي لإدارة المهام والمشاريع • user/offline-tasks-notes-android</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-black/30 text-xs font-bold text-emerald-300">GitAI Studio ✓</span>
+        </header>
+        <div class="flex gap-2">
+            <input id="taskTitleInput" type="text" placeholder="أضف مهمة أو ملاحظة جديدة..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+            <button id="btnAddKanban" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ إضافة</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 space-y-2">
+                <div class="font-extrabold text-amber-400 border-b border-slate-800 pb-2">📌 قيد الانتظار</div>
+                <div id="col-todo" class="space-y-2"></div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 space-y-2">
+                <div class="font-extrabold text-cyan-400 border-b border-slate-800 pb-2">⚙️ قيد التنفيذ</div>
+                <div id="col-doing" class="space-y-2"></div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3 space-y-2">
+                <div class="font-extrabold text-emerald-400 border-b border-slate-800 pb-2">✅ مكتمل</div>
+                <div id="col-done" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let tasks = [
+            { id: 1, text: 'تصميم هيكل التطبيق وتوليد الأكواد بالذكاء الاصطناعي', status: 'done' },
+            { id: 2, text: 'تدقيق الملفات وإصلاح إعدادات البناء ذاتياً', status: 'doing' },
+            { id: 3, text: 'تجميع ملف APK سحابياً عبر GitHub Actions', status: 'todo' }
+        ];
+        function renderKanban() {
+            ['todo', 'doing', 'done'].forEach(st => {
+                const box = document.getElementById('col-' + st);
+                box.innerHTML = '';
+                const list = tasks.filter(t => t.status === st);
+                if (!list.length) {
+                    box.innerHTML = '<div class="text-slate-600 text-center py-4">فارغ</div>';
+                    return;
+                }
+                list.forEach(t => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-2';
+                    const txt = document.createElement('div');
+                    txt.className = 'text-slate-200 font-semibold';
+                    txt.textContent = t.text;
+                    card.appendChild(txt);
+                    const bar = document.createElement('div');
+                    bar.className = 'flex items-center justify-between pt-1';
+                    const left = document.createElement('div');
+                    left.className = 'flex gap-1';
+                    if (st !== 'doing') {
+                        const b1 = document.createElement('button');
+                        b1.className = 'px-1.5 py-0.5 rounded bg-cyan-900/60 text-cyan-300 text-[10px]';
+                        b1.textContent = 'تنفيذ';
+                        b1.addEventListener('click', () => { t.status = 'doing'; renderKanban(); });
+                        left.appendChild(b1);
+                    }
+                    if (st !== 'done') {
+                        const b2 = document.createElement('button');
+                        b2.className = 'px-1.5 py-0.5 rounded bg-emerald-900/60 text-emerald-300 text-[10px]';
+                        b2.textContent = 'إكمال';
+                        b2.addEventListener('click', () => { t.status = 'done'; renderKanban(); });
+                        left.appendChild(b2);
+                    }
+                    const del = document.createElement('button');
+                    del.className = 'text-rose-400 text-[11px]';
+                    del.textContent = '✕';
+                    del.addEventListener('click', () => { tasks = tasks.filter(x => x.id !== t.id); renderKanban(); });
+                    bar.appendChild(left);
+                    bar.appendChild(del);
+                    card.appendChild(bar);
+                    box.appendChild(card);
+                });
+            });
+        }
+        document.getElementById('btnAddKanban').addEventListener('click', () => {
+            const inp = document.getElementById('taskTitleInput');
+            if (!inp.value.trim()) return;
+            tasks.unshift({ id: Date.now(), text: inp.value.trim(), status: 'todo' });
+            inp.value = '';
+            renderKanban();
+        });
+        renderKanban();
+    </script>
+</body>
+</html>
