@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.gitai.offlinetasksno'
+    namespace 'com.gitai.shizuku'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.gitai.offlinetasksno"
+        applicationId "com.gitai.shizuku"
         minSdk 24
         targetSdk 34
         versionCode 1

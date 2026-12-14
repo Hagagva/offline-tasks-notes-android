@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.gitai.offlinetasksno">
+    package="com.gitai.shizuku">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="true"
         android:supportsRtl="true"
-        android:label="ما المطلوب تحديدًا بخصوص المستودع؟ يمكنني شرح محتوى "
+        android:label="@string/app_name"
         android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
         <activity
             android:name=".MainActivity"
